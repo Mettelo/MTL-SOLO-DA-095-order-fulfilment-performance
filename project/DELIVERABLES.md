@@ -1,35 +1,23 @@
 # Deliverables — Order Fulfilment and Late Delivery Performance
 
-## Mandatory acquisition gate
-Before analysis, complete D1 and actual input inspection. Do not submit a screenshot-only project or fabricate results.
+Deliver the following three business outcomes. Use any suitable tools; deliverables can be combined in one accessible working product where clearly identified. No fixed report length, visual count, software or set of administrative CSV files is mandated.
 
-| ID | Required files | Specific acceptance evidence |
-|---|---|---|
-| D1 | `docs/01-discovery/requirements.md`, `data/metadata/SOURCE_MANIFEST.md`, `data/source_manifest.csv` | Stakeholder, decision, Q1–Q5, scope/field mapping; filenames, source/version, retrieval date, size/hash, row counts, five source checks and licence/portal access. |
-| D2 | Editable `analysis/analysis.xlsx`, `analysis/analysis.ipynb` or `analysis/analysis.sql`; `data/processed/clean_data.csv`; `docs/02-implementation/method_log.md` | Reproducible from approved source, grain one order (collapse line rows after checking consistency); all filters/formulas/exclusion logic documented. |
-| D3 | `outputs/summary.csv`, `outputs/overall_fulfilment.csv`, `outputs/review_segments.csv`, `outputs/data_quality.csv`, `outputs/quality_log.csv`, `outputs/report.pdf` or `outputs/report.md` | Exactly specified headers/rows and all five questions answered quantitatively. Three required visuals (below) and source/period/units/denominators labelled. |
-| D4 | `docs/03-validation/test_results.csv`, `docs/03-validation/source_spot_checks.csv` | T1–T5 expected, actual, evidence, pass/fail/blocked and disposition; ≥5 independent checks, no unresolved material issue. |
-| D5 | `docs/04-handover/recommendation.md` | Apply stated prioritisation rule; actual value, comparator, linked evidence, owner, next step, due date or timeframe, follow-up metric and limitation for each proposed review. |
-| D6 | `submission/FINAL_SUBMISSION.md`, `CONTRIBUTIONS.md` | Assigned delivery repository under Mettelo, exact final commit SHA/tag, artifact links, source/AI disclosure and repeatability instructions. |
+### Deliverable 1 — Order-level delivery analysis
+- An editable order-level analytical dataset and segment comparison including eligible orders, late orders, rate, average delay among late orders and share of late-order volume. Show shipping-mode/region combinations and explicit overall totals.
+- Include the selected-order cohort and exclusion reconciliation and document how multi-line, inconsistent and cancelled orders were treated. Do not include any personal customer fields.
 
-### Exact CSV outputs
+Acceptable format: an editable workbook, SQL project, notebook/script, BI model, or equivalent working analysis with accessible supporting data or source references.
 
-| Path | Columns in order | Grain/required coverage |
-|---|---|---|
-| `data/processed/clean_data.csv` | `order_id,shipping_mode,order_region,actual_days,scheduled_days,order_status,late_flag` | one order (collapse line rows after checking consistency) |
-| `outputs/summary.csv` | `shipping_mode,order_region,eligible_orders,late_orders,late_rate,mean_delay_days,late_order_share,eligible_segment` | all shipping-mode × region combinations, Unknown if applicable |
-| `outputs/overall_fulfilment.csv` | `sample_orders,excluded_cancelled,excluded_invalid,excluded_inconsistent,eligible_orders,late_orders,late_rate,mean_late_delay_days` | One row; exclusions mutually exclusive (inconsistent first, cancelled second, invalid third). |
-| `outputs/review_segments.csv` | `shipping_mode,order_region,eligible_orders,late_orders,late_rate,overall_late_rate,mean_delay_days,review_rank,investigation_question` | Up to two eligible priority segments, no individual details. |
-| `outputs/data_quality.csv` | `check_id,input_count,retained_count,excluded_count,missing_count,reason,unit` | One row per meaningful filter or quality check; don't add overlapping counts. |
-| `outputs/quality_log.csv` | `check_id,issue,affected_rows,action,evidence` | One row per material issue or empty header if none. |
-| `docs/03-validation/source_spot_checks.csv` | `check_id,source_file,source_locator,metric,expected,actual,status,evidence` | At least five independent checks. |
+### Deliverable 2 — Fulfilment performance review
+- An operational delivery performance dashboard or report showing overall order eligibility and delivery reliability, segmented late order volume and rate, and delay severity. Present sample sizes and mark segments below the 30-order review threshold.
+- Provide an evidence-led comparison for the two highest-priority segments; indicate whether each priority is driven by count, rate or both.
 
-Use blank CSV cells for not available, not zero. Record units: percentages as proportions unless header says pct/pp; `*_pp` is percentage-point number, `*_pct` is percentage number. Do not round before calculation; display in suitable units, with rounding noted.
+Acceptable format: dashboard, analytical report or presentation, with supporting figures/tables and an accessible export or preview if the authoring platform requires a licence or login.
 
-### Decision pack
-- One-page decision summary, followed by methods, data quality and limitations (2–4 pages total or equivalent Markdown).
-- Chart 1: Late-order rate by shipping mode/region (n≥30 highlighted).
-- Chart 2: Pareto of late-order count by mode/region.
-- Chart 3: Distribution of positive delay days, or mean late-delay by segment.
-- Each conclusion links to a relevant table/chart and numerical result, with scope/denominator.
-- Provide editable source, not screenshot-only. Supporting tables must be exports of the analysis or traceable calculations.
+### Deliverable 3 — Shipping-segment investigation plan
+- A targeted fulfilment improvement review plan for up to two combinations. For each include its actual late rate and count, overall comparator, likely investigation areas (not unsupported causal claims), responsible operational role and a practical monitoring KPI.
+
+Acceptable format: concise action brief, written recommendations or a clearly labelled recommendation section within Deliverable 2. The three outcomes must be identifiable; they need not be three separate files.
+
+## Supporting evidence
+Include source identity and version, preparation decisions, formulas or logic, checks and limitations somewhere in the working analysis or accompanying documentation. A source register, quality log, exported evidence tables and templates are available to use if helpful, but a separate file for each is not compulsory. Submit a working repository README with links to the deliverables.

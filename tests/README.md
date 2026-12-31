@@ -1,15 +1,8 @@
-# Tests
+# Analytical validation
 
-Run structural check with `python scripts/check_inputs.py` from repo root. It is not a substitute for analytical validation. Perform and record:
+- Input is the approved scoped order sample, with no customer personal data. Order-line records are not counted as distinct orders.
+- Each eligible order appears once; inconsistent, cancelled and invalid orders are accounted for without double counting; eligible plus excluded distinct orders reconcile to the sample.
+- Late flag, delay and rate follow the specified denominator; segment counts reconcile to overall eligible and late totals; small segments are not ranked as reliable priorities.
+- Recommendations use measured late-order performance and do not infer a root cause from shipping-day data alone.
 
-T1 — Sample contains 5,000 distinct order IDs if source has at least 5,000; includes their lines; no PII columns.
-
-T2 — Unique order IDs after roll-up; log inconsistent and cancelled orders.
-
-T3 — Late flag = actual > scheduled, rates 0–1; negative days excluded.
-
-T4 — Segment totals reconcile to eligible order count; small segments flagged.
-
-T5 — Five manually verified orders and no causal claim.
-
-Record five independent source spot checks and document any discrepancy before submission.
+Use checks appropriate to your tool; the optional input-check script confirms structural access only, not analytical correctness. Record sufficient representative checks, reconcile critical metrics and disclose unresolved issues.

@@ -1,3 +1,3 @@
-# Processed data
+# Processed data (optional folder)
 
-Create `clean_data.csv` after the documented transformations. Grain: one order (collapse line rows after checking consistency). Header: `order_id,shipping_mode,order_region,actual_days,scheduled_days,order_status,late_flag`. Preserve raw input and record exclusions. Do not treat empty templates as input.
+Keep reusable processed data or evidence tables here if the data licence and privacy constraints permit. A workbook, BI model, database or code-based transformation is also acceptable; document the input sources and how the results can be reproduced. Do not commit restricted or personal data.
