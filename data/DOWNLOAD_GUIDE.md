@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `DataCoSupplyChainDataset.csv` | [Open/download](https://data.mendeley.com/datasets/8gx2fvg2k6/1) |
+| `DataCoSupplyChainDataset.csv` | [Save file / open](https://data.mendeley.com/datasets/8gx2fvg2k6/1) |
 
 **Publisher page:** [Source and documentation](https://data.mendeley.com/datasets/8gx2fvg2k6/1)
 
@@ -27,3 +27,7 @@ Participants should obtain `orders_scoped.csv` from the approved Mettelo data pa
 If Mettelo publishes an approved pack, use that fixed version. If the official route fails and no pack is available, report the project ID, filename and error before beginning. Do not use an unrelated dataset.
 
 Open the file to confirm it contains the expected fields and scope rather than an error page. Record source/version, retrieval date, relevant field mapping and limitations in the analysis or accompanying documentation. Preserve original inputs; do not commit sensitive or restricted files. Use any suitable tool.
+
+## Download from the original publisher
+
+Open [Mendeley V1 — DataCo](https://data.mendeley.com/datasets/8gx2fvg2k6/1). Select **Download All** above Files, or use the download control for each file rather than clicking the preview. Extract the two named CSVs from the archive. Do not substitute a different dataset version. The 91.5 MB original includes unnecessary customer data: keep it private and create the approved `orders_scoped.csv` using the supplied preparation script. Do not upload the original to the public repository or participant portal. The V1 individual file endpoints were not verified; the publisher's Download All route is the recommended fallback.

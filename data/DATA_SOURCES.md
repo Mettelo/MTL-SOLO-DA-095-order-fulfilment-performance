@@ -4,7 +4,7 @@
 
 | Local filename | Official source |
 |---|---|
-| `DataCoSupplyChainDataset.csv` | [Open/download](https://data.mendeley.com/datasets/8gx2fvg2k6/1) |
+| `DataCoSupplyChainDataset.csv` | [Save file / open](https://data.mendeley.com/datasets/8gx2fvg2k6/1) |
 
 **Publisher page:** [Source and documentation](https://data.mendeley.com/datasets/8gx2fvg2k6/1)
 
@@ -22,3 +22,6 @@ Open Mendeley V1; select DataCoSupplyChainDataset.csv and Download (or download 
 
 
 **Analytical grain:** one order (collapse line rows after checking consistency). Use only data in the scoped cohort; do not substitute unrelated datasets.
+
+
+For browser previews or API responses, follow the [download and save-to-file instructions](DOWNLOAD_GUIDE.md).

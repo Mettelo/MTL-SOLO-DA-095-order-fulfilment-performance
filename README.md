@@ -17,6 +17,8 @@ Identify up to two shipping-mode/region combinations for operational review, com
 
 **Data availability:** The participant-ready extract has not yet been received and validated. Do not redistribute or analyse the unapproved source file containing customer fields.
 
+**How to download:** Open the original Mendeley V1 page and select **Download All** above the Files section (not the file preview). This is an administrator-only source; participants use `orders_scoped.csv` after preparation and approval.
+
 | File | Access |
 |---|---|
 | `orders_scoped.csv` | Mettelo approved data pack (pending validation; request from Mettelo if unavailable) |
