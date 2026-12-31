@@ -7,18 +7,12 @@
 - SQL: import a clean CSV into a local engine (DuckDB/SQLite); retain import steps, SQL file and exported results.
 
 ## Exact project workflow
-1. Use the supplied privacy-safe sample script or Mettelo scoped CSV; verify order and order item IDs; never upload original source.
-2. Collapse item rows per order; quarantine inconsistent mode, region, status or day values rather than selecting arbitrarily.
-3. Exclude cancelled and missing/negative-day orders; report exclusions; late = actual days > scheduled days, delay = max(actual−scheduled,0).
-4. Compute late volume/rate by shipping mode and region; rank only groups with ≥30 eligible orders, show counts and contribution to total late orders.
-5. Recommend two high-volume/high-rate segments with concrete next operational checks; no conversion of delivery status into the target without validation.
+1. Owner first downloads original Mendeley CSV locally outside any repository; from project root run python scripts/prepare_supply_chain.py "C:/Downloads/DataCoSupplyChainDataset.csv". Participants use orders_scoped.csv only when provided; see official fallback if not yet supplied.
+2. Power Query: group by Order Id, check unique mode/region/status/day values; deduplicate exact repeated item rows, quarantine conflicts; collapse to one order. Assign exclusions in required order; keep counts.
+3. For valid orders create late_flag=IF(actual>scheduled,1,0) and delay=max(actual−scheduled,0); pivot group by mode and region; mean_delay_days uses only late orders. Rank count among eligible.
 
+**Scope**: DataCo historical supply-chain order data; deterministic 5,000 distinct-order sample, all their lines, order grain; no customer personal data, payment details or named people.
 
+**Illustrative calculation:** Actual 5 days, scheduled 3 days, delay 2 days and late_flag=1; a 3-day actual against 3 scheduled is on time.
 
-**Expected cleaned grain:** one order (collapse line rows after checking consistency). **Columns:** `order_id,shipping_mode,order_region,actual_days,scheduled_days,order_status,late_flag`. Save to `data/processed/clean_data.csv`.
-
-**Output columns:** `shipping_mode,order_region,eligible_orders,late_orders,late_rate,mean_delay_days,late_order_share,eligible_segment`. Save to `outputs/summary.csv`.
-
-**Worked example — not source data:** Actual 5 days, scheduled 3 days, delay 2 days and late_flag=1; a 3-day actual against 3 scheduled is on time.
-
-Use source documentation for definitions. Do not quietly drop rows: record exclusions and reasons. Avoid putting raw external data into your public repository unless redistribution is permitted.
+**Output contract:** [analysis specification](ANALYSIS_SPECIFICATION.md) and [deliverables](DELIVERABLES.md). Export exact required CSVs, not just screenshots. Record excluded rows, preserve source and rerun workflow.

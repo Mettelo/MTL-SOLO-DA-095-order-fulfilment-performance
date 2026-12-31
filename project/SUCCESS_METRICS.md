@@ -1,22 +1,8 @@
 # Success metrics
 
-| Metric | Required outcome |
-|---|---|
-| Business questions | 5/5 answered; each numerical claim traceable |
-| Input traceability | 100% of input files attributed with source, version and retrieval date |
-| Output completeness | D1–D6 delivered at exact paths or equivalents clearly mapped |
-| Quality | T1–T5 recorded; at least five manual source checks; no unexplained material issue |
-| Business usefulness | 2–3 actions with evidence, owner, timescale and follow-up KPI, linked to Fulfilment Operations Manager's decision |
-
-## Analytical success
-T1 — Sample contains 5,000 distinct order IDs if source has at least 5,000; includes their lines; no PII columns.
-
-T2 — Unique order IDs after roll-up; log inconsistent and cancelled orders.
-
-T3 — Late flag = actual > scheduled, rates 0–1; negative days excluded.
-
-T4 — Segment totals reconcile to eligible order count; small segments flagged.
-
-T5 — Five manually verified orders and no causal claim.
-
-These are acceptance targets for the analysis, not promises of performance improvement. The measured results are for the participant to discover.
+- 5/5 questions have numerical and evidence-linked answers; if data prevents an answer, report the blocker explicitly.
+- 100% approved source files recorded, opened and mapped. Scope reconciles with documented exceptions.
+- D1–D6 delivered; exact summary/supporting table schemas and three specified charts.
+- Five validation tests executed plus at least five independent source checks; no material unresolved errors.
+- Business decision: Use deterministic 5,000-order cohort; eligible segments have ≥30 valid orders. Sort positive late order counts descending (tie higher late rate). Choose up to two, show rate vs overall rate and mean late-day delay; if segment is not above overall rate, note volume rather than high rate. Do not infer cause without carrier/route data.
+- Assigned Mettelo delivery repository, exact tag and commit SHA verified. No promised real-world improvements or fabricated KPI target.

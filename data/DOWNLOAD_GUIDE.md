@@ -12,7 +12,7 @@
 
 **Expected size/scope:** Original CSV about 91.5 MB; reduced 5,000-order scoped CSV is much smaller.
 
-Open Mendeley V1; select DataCoSupplyChainDataset.csv and Download (or download the archive and extract that file only). Keep it locally outside Git. Run supplied scripts/prepare_supply_chain.py from repo root with source file path; it creates data/raw/orders_scoped.csv containing only allowlisted fields. If download is unavailable, request the exact scoped CSV from Mettelo; do not use unrelated Kaggle mirrors.
+Open Mendeley V1; select DataCoSupplyChainDataset.csv and Download (or download the archive and extract that file only). Keep it locally outside Git. Run supplied scripts/prepare_supply_chain.py from repo root with source file path; it creates data/raw/orders_scoped.csv containing only allowlisted fields. Download the accompanying DescriptionDataCoSupplyChain.csv (3.36 KB) for field meanings. Only the owner should handle the original 91.5 MB file outside GitHub and participant portal; distribute orders_scoped.csv after the privacy-safe script and check. If download is unavailable, request the exact scoped CSV from Mettelo; do not use unrelated Kaggle mirrors.
 
 **Required data fields:** Order Id, Order Item Id, Days for shipping (real), Days for shipment (scheduled), Shipping Mode, Order Region, Delivery Status, Order Status. No customer fields.
 
@@ -30,3 +30,9 @@ Open Mendeley V1; select DataCoSupplyChainDataset.csv and Download (or download 
 6. If both official routes fail, request the exact data pack from Mettelo and provide project ID and error; do not invent data or use a non-equivalent mirror.
 
 
+
+## Mettelo data-pack handoff and mandatory readiness check
+
+When Mettelo has published an approved data pack, use that fixed copy first. Download the exact project files, do not extract unrelated datasets or overwrite the original. Save in local `data/raw/` (unless 095 large original: outside repo). Check file opens, required field names, time/cohort, size and record count. Run `python scripts/check_inputs.py` where available; if using equivalent manual route, document the structural validation in manifest. Inspect five source rows/cells, record their original row/worksheet/ID, values, retrieval date and SHA-256 if possible (Windows PowerShell `Get-FileHash -Algorithm SHA256 <path>`).
+
+If download returns HTML, sign-in page, empty file, missing columns or a wrong period, do not analyse it. Use the exact fallback API/file route above. If still unavailable, send Mettelo the project ID, filename, link, error and attempt. No substitute data without sign-off. Do not upload the original to a public GitHub repository; use approved data portal, share authorised extracts only.
